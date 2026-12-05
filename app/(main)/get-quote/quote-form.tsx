@@ -16,7 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { quotesService, type EquipmentCategory } from "@/services";
+import { submitQuote, type EquipmentCategory } from "@/services";
 
 const equipmentCategories = [
   "Generators",
@@ -110,13 +110,13 @@ export function QuoteForm() {
     setIsSubmitting(true);
 
     try {
-      // Submit to Appwrite database
-      await quotesService.create({
+      const result = await submitQuote({
         fullName: formData.fullName,
         phone: formData.phone,
         equipmentCategory: formData.equipmentCategory as EquipmentCategory,
         message: formData.message || undefined,
       });
+      if (!result.ok) throw new Error(result.error);
 
       setIsSubmitted(true);
     } catch (err) {

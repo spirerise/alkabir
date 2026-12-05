@@ -1,46 +1,30 @@
-// Main Appwrite client and utilities
-export { 
-  client, 
-  account, 
-  databases, 
-  storage, 
-  ID, 
-  Query, 
-  DATABASE_ID, 
-  COLLECTIONS, 
-  BUCKETS 
-} from "./appwrite";
+// Lead submissions (server actions backed by Supabase)
+export { submitQuote, submitContact, subscribe, submitBooking } from "./leads";
 
-// Database services
-export { 
-  quotesService, 
-  contactsService, 
-  subscribersService, 
-  bookingsService 
-} from "./database.service";
+// Value lists
+export {
+  QUOTE_STATUSES,
+  CONTACT_STATUSES,
+  BOOKING_STATUSES,
+  INQUIRY_TYPES,
+  EQUIPMENT_TYPES,
+  EQUIPMENT_CATEGORIES,
+} from "./types";
 
 // Types
 export type {
-  // Quote types
+  LeadResult,
   Quote,
   CreateQuoteDTO,
   QuoteStatus,
-  
-  // Contact types
   Contact,
   CreateContactDTO,
   ContactStatus,
-  
-  // Subscriber types
   Subscriber,
   CreateSubscriberDTO,
-  
-  // Booking types
   Booking,
   CreateBookingDTO,
   BookingStatus,
-  
-  // Enum types
   InquiryType,
   EquipmentType,
   EquipmentCategory,

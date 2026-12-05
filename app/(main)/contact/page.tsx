@@ -16,7 +16,7 @@ import {
   SelectTrigger, 
   SelectValue 
 } from "@/components/ui/select";
-import { contactsService, type InquiryType, type EquipmentType } from "@/services";
+import { submitContact, type InquiryType, type EquipmentType } from "@/services";
 import { MapPin } from "lucide-react";
 import { SeoContentSection } from "@/components/sections/seo-content-section";
 
@@ -140,8 +140,7 @@ export default function ContactPage() {
     setIsSubmitting(true);
     
     try {
-      // Submit to Appwrite database
-      await contactsService.create({
+      const result = await submitContact({
         name: formData.name,
         email: formData.email,
         phone: formData.phone,
@@ -150,6 +149,7 @@ export default function ContactPage() {
         equipmentType: formData.equipmentType ? (formData.equipmentType as EquipmentType) : undefined,
         message: formData.message,
       });
+      if (!result.ok) throw new Error(result.error);
 
       setSubmitted(true);
     } catch (err) {

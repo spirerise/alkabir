@@ -43,3 +43,9 @@ next-env.d.ts
 
 # Semrush audit exports (local only)
 semrush/
+
+# Appwrite export / Supabase seed data (personal data — never commit)
+/supabase/seed-data/private/
+
+# Supabase CLI local state
+/supabase/.temp/

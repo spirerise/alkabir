@@ -7,8 +7,13 @@ repository (via the GitHub API in production, or the local filesystem in dev),
 so **Git history is the content version history**.
 
 No PostgreSQL / MySQL / MongoDB / Supabase / Firebase / Prisma / Drizzle is used
-for content. (Appwrite remains, but only for **form submissions** — quotes,
-contacts, subscribers, bookings — not content.)
+for content. (Supabase is used, but only for **form submissions** — quotes,
+contacts, subscribers, bookings — not content. The tables and RLS policies live
+in `supabase/migrations/`; apply them with `npx supabase link --project-ref <ref>`
+then `npx supabase db push`, or paste the SQL into the dashboard SQL editor.
+The site inserts through server actions in `services/leads.ts` with the
+publishable key, which can insert new leads but never read them; view leads in
+the Supabase dashboard Table Editor.)
 
 ---
 

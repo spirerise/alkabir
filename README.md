@@ -52,7 +52,8 @@ Key modules:
 
 See `.env.example`. To enable admin + production persistence set at least
 `ADMIN_PASSWORD`, `AUTH_SECRET` (≥16 chars), and for production the `GITHUB_*`
-variables. Appwrite `NEXT_PUBLIC_*` vars remain for form submissions only.
+variables. Supabase `NEXT_PUBLIC_SUPABASE_*` vars are used for form submissions only
+(apply `supabase/migrations/` to the project first — see docs/CMS.md).
 
 ## Deployment
 
